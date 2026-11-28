@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
+import { updatePageSEO } from './seo/seo';
 
 const pages = ['Home', 'About Us', 'Services', 'Why Wise Foxx', 'Locations', 'Inventory', 'Contact'];
 const routePages: Record<string, string> = {
@@ -204,7 +205,7 @@ export default function App() {
   window.scrollTo({ top: 0, behavior: 'instant' });
   }, [location.pathname]);
   useEffect(() => {
-    document.title = `${page === 'Home' ? 'Real Estate Assets & Finance Investment' : page} | WISE FOXX REALTY`;
+  updatePageSEO(page);
   }, [page]);
   useEffect(() => {
     const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); };
@@ -257,6 +258,6 @@ export default function App() {
     </header>
     <div id="main-content">{page === 'Home' ? <main><Home /></main> : <Interior page={page} />}</div>
     {page !== 'Contact' && <section className="border-y border-white/15 bg-[#0a0a09] px-6 py-16 md:px-12 lg:px-20"><div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-8"><div><Eyebrow>The next opportunity starts here</Eyebrow><h2 className="mt-5 text-3xl font-light md:text-4xl">Let’s make your next move <span className="font-serif italic text-[#c5b08d]">a wise one.</span></h2></div><ActionLink href="/contact">Start a conversation</ActionLink></div></section>}
-    <footer className="mx-auto max-w-[1600px] px-6 pb-7 pt-14 md:px-12 lg:px-20"><div className="grid gap-10 pb-12 md:grid-cols-[1.5fr_1fr_1fr]"><div><a href="/home" className="inline-block min-h-11"><Brand /></a><p className="mt-5 max-w-xs text-sm leading-7 text-[#aaa]">Asset Management Company<br />Real Estate Assets & Finance Investment</p></div><div><p className="mb-5 text-xs tracking-[.2em] text-[#c5b08d]">EXPLORE</p><div className="grid grid-cols-2 gap-x-4">{pages.slice(1).map(name => <a href={`#${(name)}`} key={name} className="flex min-h-11 items-center text-sm text-[#bbb] transition-colors hover:text-white">{name}</a>)}</div></div><div><p className="mb-5 text-xs tracking-[.2em] text-[#c5b08d]">OUR PRESENCE</p><p className="text-sm leading-8 text-[#bbb]">Pune · Mumbai · Dubai</p><p className="mt-3 text-sm leading-7 text-[#aaa]">Local intelligence.<br />Pan-India reach. Global perspective.</p></div></div><div className="flex flex-wrap justify-between gap-4 border-t border-white/15 pt-7 text-xs leading-6 text-[#aaa]"><p>© {new Date().getFullYear()} Wise Foxx Realty. All rights reserved.</p><p>SMART. FAST. STRATEGIC.</p></div></footer>
+    <footer className="mx-auto max-w-[1600px] px-6 pb-7 pt-14 md:px-12 lg:px-20"><div className="grid gap-10 pb-12 md:grid-cols-[1.5fr_1fr_1fr]"><div><a href="/home" className="inline-block min-h-11"><Brand /></a><p className="mt-5 max-w-xs text-sm leading-7 text-[#aaa]">Asset Management Company<br />Real Estate Assets & Finance Investment</p></div><div><p className="mb-5 text-xs tracking-[.2em] text-[#c5b08d]">EXPLORE</p><div className="grid grid-cols-2 gap-x-4">{pages.slice(1).map(name => <a href={`#${(name)}`} key={name} className="flex min-h-11 items-center text-sm text-[#bbb] transition-colors hover:text-white">{name}</a>)}</div></div><div><p className="mb-5 text-xs tracking-[.2em] text-[#c5b08d]">OUR PRESENCE</p><p className="text-sm leading-8 text-[#bbb]">Pune · Mumbai · Dubai</p><p className="mt-3 text-sm leading-7 text-[#aaa]">Local intelligence.<br />Pan-India reach. Global perspective.</p></div></div><div className="flex flex-wrap justify-between gap-4 border-t border-white/15 pt-7 text-xs leading-6 text-[#aaa]"><p>© 2021 Wise Foxx Realty. All rights reserved.</p><p>SMART. FAST. STRATEGIC.</p></div></footer>
   </div>;
 }
