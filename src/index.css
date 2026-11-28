@@ -1,0 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Italiana&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-serif: 'Italiana', Georgia, serif;
+  --breakpoint-md: 50rem;
+}
+
+@keyframes rise {
+  from { transform: translateY(18px); }
+  to { transform: translateY(0); }
+}
