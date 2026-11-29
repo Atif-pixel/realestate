@@ -1,3 +1,4 @@
+
 export const SITE_URL = 'https://wisefoxx.in';
 const SITE_NAME = 'WISE FOXX REALTY';
 
@@ -62,6 +63,105 @@ export function getPageSEO(page: string): PageSEO {
   return pageSEO[page] ?? pageSEO.Home;
 }
 
+function getBreadcrumbSchema(page: string, metadata: PageSEO) {
+  if (metadata.path === '/') {
+    return null;
+  }
+
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${SITE_URL}${metadata.path}#breadcrumb`,
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: SITE_URL,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: page,
+        item: `${SITE_URL}${metadata.path}`,
+      },
+    ],
+  };
+}
+
+export function getStructuredData(page: string) {
+  const metadata = getPageSEO(page);
+  const pageURL = `${SITE_URL}${metadata.path}`;
+
+  
+  const organization = {
+    '@type': 'RealEstateAgent',
+    '@id': `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    description: pageSEO.Home.description,
+    telephone: '+91 98500 11577',
+    email: 'info.wisefoxx@gmail.com',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+91 98500 11577',
+      email: 'info.wisefoxx@gmail.com',
+      contactType: 'business enquiries',
+    },
+    knowsAbout: [
+      'Commercial real estate',
+      'Office leasing and sales',
+      'Retail properties and showrooms',
+      'Bank leasing',
+      'Land joint ventures',
+      'Pre-leased commercial assets',
+      'Real estate asset management',
+      'Finance and investment advisory',
+    ],
+    areaServed: {
+      '@type': 'Country',
+      name: 'India',
+    },
+  };
+
+  const website = {
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    publisher: {
+      '@id': `${SITE_URL}/#organization`,
+    },
+    inLanguage: 'en-IN',
+  };
+
+  const webpage = {
+    '@type': 'WebPage',
+    '@id': `${pageURL}#webpage`,
+    url: pageURL,
+    name: metadata.title,
+    description: metadata.description,
+    isPartOf: {
+      '@id': `${SITE_URL}/#website`,
+    },
+    about: {
+      '@id': `${SITE_URL}/#organization`,
+    },
+    inLanguage: 'en-IN',
+  };
+
+  const breadcrumb = getBreadcrumbSchema(page, metadata);
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organization,
+      website,
+      webpage,
+      ...(breadcrumb ? [breadcrumb] : []),
+    ],
+  };
+}
+
 function setMeta(
   attribute: 'name' | 'property',
   key: string,
@@ -94,6 +194,24 @@ function setCanonical(url: string) {
   element.href = url;
 }
 
+function setStructuredData(page: string) {
+  let element = document.head.querySelector<HTMLScriptElement>(
+    'script#wise-foxx-structured-data',
+  );
+
+  if (!element) {
+    element = document.createElement('script');
+    element.id = 'wise-foxx-structured-data';
+    element.type = 'application/ld+json';
+    document.head.appendChild(element);
+  }
+
+  element.textContent = JSON.stringify(getStructuredData(page)).replace(
+    /</g,
+    '\\u003c',
+  );
+}
+
 export function updatePageSEO(page: string) {
   const metadata = getPageSEO(page);
   const canonicalURL = `${SITE_URL}${metadata.path}`;
@@ -113,4 +231,5 @@ export function updatePageSEO(page: string) {
   setMeta('name', 'twitter:description', metadata.description);
 
   setCanonical(canonicalURL);
+  setStructuredData(page);
 }

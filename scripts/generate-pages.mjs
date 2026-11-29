@@ -46,6 +46,20 @@ function setCanonical(html, url) {
   return html.replace('</head>', `  ${tag}\n</head>`);
 }
 
+function setStructuredData(html, structuredData) {
+  html = html.replace(
+    /<script\b[^>]*id=["']wise-foxx-structured-data["'][^>]*>[\s\S]*?<\/script>/gi,
+    '',
+  );
+
+  const json = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+
+  const tag = `<script type="application/ld+json" id="wise-foxx-structured-data">${json}</script>`;
+
+  return html.replace('</head>', `  ${tag}\n</head>`);
+}
+
+
 function setPageMetadata(html, metadata, siteUrl) {
   html = html.replace(
     /<title>[\s\S]*?<\/title>/i,
@@ -92,7 +106,8 @@ async function generatePages() {
 
   try {
     const { default: App } = await vite.ssrLoadModule('/src/App.tsx');
-    const { pageSEO, SITE_URL } = await vite.ssrLoadModule('/src/seo/seo.ts');
+    const { pageSEO, SITE_URL, getStructuredData } =
+    await vite.ssrLoadModule('/src/seo/seo.ts');
 
     for (const [pageName, metadata] of Object.entries(pageSEO)) {
       const appHTML = renderToString(
@@ -109,6 +124,10 @@ async function generatePages() {
       );
 
       pageHTML = setPageMetadata(pageHTML, metadata, SITE_URL);
+      pageHTML = setStructuredData(
+      pageHTML,
+      getStructuredData(pageName),
+      );
 
       const outputPath =
         metadata.path === '/'
