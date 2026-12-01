@@ -1,7 +1,7 @@
 {
   "description": "Explore Wise Foxx Realty’s real estate investment, leasing, and asset management services, property inventory, locations, and contact options.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,
